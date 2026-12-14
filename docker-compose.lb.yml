@@ -31,7 +31,6 @@ services:
 
   api:
     image: course-system-api:1.0
-    build: .
     restart: unless-stopped
     environment:
       SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
