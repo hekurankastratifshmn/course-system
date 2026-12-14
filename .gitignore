@@ -38,3 +38,6 @@ storage/*
 
 ### Local secrets. Copy .env.example to .env. ###
 .env
+
+### Saved API image. Copy it to the VM. Do not commit it. ###
+*.tar

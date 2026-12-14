@@ -58,7 +58,7 @@
         "method": "GET",
         "header": [{ "key": "Accept", "value": "application/json" }],
         "url": "{{baseUrl}}/health",
-        "description": "UP means the API can reach MySQL."
+        "description": "No token. UP means the API can reach MySQL. instance is which API container answered."
       }
     },
     {

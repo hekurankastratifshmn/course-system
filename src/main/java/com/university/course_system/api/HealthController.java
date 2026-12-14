@@ -7,6 +7,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestController
@@ -20,13 +21,22 @@ public class HealthController {
 
     @GetMapping("/health")
     public ResponseEntity<Map<String, String>> health() {
+        String instance = System.getenv().getOrDefault("HOSTNAME", "local");
         try {
             jdbcTemplate.queryForObject("SELECT 1", Integer.class);
-            return ResponseEntity.ok(Map.of("status", "UP", "database", "UP"));
+            return ResponseEntity.ok(body("UP", "UP", instance));
         } catch (DataAccessException exception) {
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
-                    .body(Map.of("status", "DOWN", "database", "DOWN"));
+                    .body(body("DOWN", "DOWN", instance));
         }
+    }
+
+    private static Map<String, String> body(String status, String database, String instance) {
+        Map<String, String> body = new LinkedHashMap<>();
+        body.put("status", status);
+        body.put("database", database);
+        body.put("instance", instance);
+        return body;
     }
 
 }
